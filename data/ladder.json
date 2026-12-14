@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-14T00:00:00+00:00",
-  "source": "Seed compiled by hand from English Wikipedia biographies; replaced by Wikidata on the first daily run",
-  "method": "Score = distinct spouses (P26) + unmarried partners (P451) recorded on Wikidata. Tiebreak: children (P40), then net worth (P2218). No inference or estimation.",
+  "source": "Seed compiled by hand from English Wikipedia biographies (each relationship is cited there); replaced by Wikidata on the first daily run",
+  "method": "Score = distinct spouses (P26) + unmarried partners (P451) recorded on Wikidata for people with a recorded net worth of $1M+. Confirmed = the statement cites a source; unconfirmed = recorded but uncited. Tiebreak: confirmed count, children (P40), net worth (P2218). No inference or estimation.",
   "is_seed": true,
   "ladder": [
     {
@@ -15,30 +15,41 @@
       "spouses": [
         {
           "name": "Justine Musk",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Talulah Riley",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [
         {
           "name": "Grimes",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Shivon Zilis",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Amber Heard",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "documented_partners": 5,
       "rank": 1,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 5
     },
     {
       "id": "rupert-murdoch",
@@ -51,29 +62,40 @@
       "spouses": [
         {
           "name": "Patricia Booker",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Anna Murdoch Mann",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Wendi Deng",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Jerry Hall",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Elena Zhukova",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 5,
       "rank": 2,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 5
     },
     {
       "id": "larry-ellison",
@@ -86,29 +108,40 @@
       "spouses": [
         {
           "name": "Adda Quinn",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Nancy Wheeler Jenkins",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Barbara Boothe",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Melanie Craft",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Jolin Zhu",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 5,
       "rank": 3,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 5
     },
     {
       "id": "donald-trump",
@@ -121,21 +154,28 @@
       "spouses": [
         {
           "name": "Ivana Trump",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Marla Maples",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Melania Trump",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 3,
       "rank": 4,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 3
     },
     {
       "id": "ted-turner",
@@ -148,21 +188,28 @@
       "spouses": [
         {
           "name": "Judy Nye",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Jane Smith",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Jane Fonda",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 3,
       "rank": 5,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 3
     },
     {
       "id": "bill-gates",
@@ -175,22 +222,29 @@
       "spouses": [
         {
           "name": "Melinda French Gates",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [
         {
           "name": "Ann Winblad",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Paula Hurd",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "documented_partners": 3,
       "rank": 6,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 3
     },
     {
       "id": "jeff-bezos",
@@ -203,17 +257,22 @@
       "spouses": [
         {
           "name": "MacKenzie Scott",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Lauren Sánchez",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 2,
       "rank": 7,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 2
     },
     {
       "id": "sergey-brin",
@@ -226,17 +285,22 @@
       "spouses": [
         {
           "name": "Anne Wojcicki",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Nicole Shanahan",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 2,
       "rank": 8,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 2
     },
     {
       "id": "warren-buffett",
@@ -249,17 +313,22 @@
       "spouses": [
         {
           "name": "Susan Thompson Buffett",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Astrid Menks",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 2,
       "rank": 9,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 2
     },
     {
       "id": "larry-page",
@@ -272,18 +341,23 @@
       "spouses": [
         {
           "name": "Lucinda Southworth",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [
         {
           "name": "Marissa Mayer",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "documented_partners": 2,
       "rank": 10,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 2
     },
     {
       "id": "michael-bloomberg",
@@ -296,18 +370,23 @@
       "spouses": [
         {
           "name": "Susan Brown",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [
         {
           "name": "Diana Taylor",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "documented_partners": 2,
       "rank": 11,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 2
     },
     {
       "id": "richard-branson",
@@ -320,17 +399,22 @@
       "spouses": [
         {
           "name": "Kristen Tomassi",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         },
         {
           "name": "Joan Templeman",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 2,
       "rank": 12,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 2
     },
     {
       "id": "mark-zuckerberg",
@@ -343,13 +427,16 @@
       "spouses": [
         {
           "name": "Priscilla Chan",
-          "wikidata": null
+          "wikidata": null,
+          "confirmed": true,
+          "source": null
         }
       ],
       "partners": [],
       "documented_partners": 1,
       "rank": 13,
-      "previous_rank": null
+      "previous_rank": null,
+      "confirmed_partners": 1
     }
   ]
 }

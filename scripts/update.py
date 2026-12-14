@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily refresh of the Billionaire Relationship Ladder.
+"""Daily refresh of the Rich List Relationship Ladder.
 
 Source: Wikidata (CC0), queried via the public SPARQL endpoint.
 Only *documented* facts are counted:
@@ -8,6 +8,13 @@ Only *documented* facts are counted:
   - P40  child
   - P2218 net worth
 Nothing is inferred or estimated. If Wikidata does not record it, it is not counted.
+
+Each spouse/partner is labelled:
+  confirmed   - the Wikidata statement carries a real citation
+                (reference URL P854, "stated in" P248, or archive URL P1065)
+  unconfirmed - recorded on Wikidata, but with no citation (or only an
+                "imported from Wikipedia" note)
+Statements Wikidata marks as deprecated (known to be wrong) are ignored.
 
 Stdlib only, so it runs on a bare GitHub Actions runner.
 """
@@ -23,11 +30,11 @@ ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "ladder.json"
 ENDPOINT = "https://query.wikidata.org/sparql"
-UA = "BillionaireRelationshipLadder/1.0 (GitHub Actions; daily refresh)"
-MIN_NET_WORTH = 1_000_000_000
-TOP_N = 50
+UA = "RichListRelationshipLadder/1.0 (GitHub Actions; daily refresh)"
+MIN_NET_WORTH = 1_000_000  # all millionaires
+TOP_N = 100
 
-# People with a recorded net worth >= $1B (USD), plus the named watchlist.
+# People with a recorded net worth >= $1M (USD), plus the named watchlist.
 QUERY = """
 SELECT ?person ?personLabel ?article ?netWorth ?image (COUNT(DISTINCT ?child) AS ?children)
 WHERE {
@@ -53,11 +60,15 @@ GROUP BY ?person ?personLabel ?article ?netWorth ?image
 
 # Spouses (P26) and unmarried partners (P451) for every person found above.
 REL_QUERY = """
-SELECT ?person ?rel ?relLabel ?kind WHERE {
+SELECT ?person ?rel ?relLabel ?kind ?cited ?url WHERE {
   VALUES ?person { %(ids)s }
-  { ?person wdt:P26 ?rel . BIND("spouse" AS ?kind) }
+  { ?person p:P26 ?st . ?st ps:P26 ?rel . BIND("spouse" AS ?kind) }
   UNION
-  { ?person wdt:P451 ?rel . BIND("partner" AS ?kind) }
+  { ?person p:P451 ?st . ?st ps:P451 ?rel . BIND("partner" AS ?kind) }
+  ?st wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  BIND(EXISTS { ?st prov:wasDerivedFrom/(pr:P854|pr:P248|pr:P1065) ?any } AS ?cited)
+  OPTIONAL { ?st prov:wasDerivedFrom/pr:P854 ?url }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
 """
@@ -115,19 +126,28 @@ def main():
         chunk = " ".join(f"wd:{x}" for x in ids[i:i + 200])
         for row in sparql(REL_QUERY % {"ids": chunk}):
             p = people[qid(v(row, "person"))]
-            entry = {"name": v(row, "relLabel"), "wikidata": v(row, "rel")}
             bucket = p["spouses"] if v(row, "kind") == "spouse" else p["partners"]
-            if entry not in bucket:
+            rel = v(row, "rel")
+            entry = next((x for x in bucket if x["wikidata"] == rel), None)
+            if entry is None:
+                entry = {"name": v(row, "relLabel"), "wikidata": rel, "confirmed": False, "source": None}
                 bucket.append(entry)
+            # Several statements can exist for one person (e.g. married twice):
+            # confirmed if any of them is cited.
+            if v(row, "cited") == "true":
+                entry["confirmed"] = True
+                entry["source"] = entry["source"] or v(row, "url")
 
     for p in people.values():
         spouse_ids = {s["wikidata"] for s in p["spouses"]}
         p["partners"] = [x for x in p["partners"] if x["wikidata"] not in spouse_ids]
-        p["documented_partners"] = len(p["spouses"]) + len(p["partners"])
+        everyone = p["spouses"] + p["partners"]
+        p["documented_partners"] = len(everyone)
+        p["confirmed_partners"] = sum(1 for x in everyone if x["confirmed"])
 
     ranked = sorted(
         (p for p in people.values() if p["documented_partners"] > 0),
-        key=lambda p: (-p["documented_partners"], -p["children"], -(p["net_worth_usd"] or 0), p["name"]),
+        key=lambda p: (-p["documented_partners"], -p["confirmed_partners"], -p["children"], -(p["net_worth_usd"] or 0), p["name"]),
     )[:TOP_N]
 
     previous = {}
@@ -141,8 +161,10 @@ def main():
     OUT.write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "Wikidata (CC0) via query.wikidata.org",
-        "method": "Score = distinct spouses (P26) + unmarried partners (P451) recorded on Wikidata. "
-                  "Tiebreak: children (P40), then net worth (P2218). No inference or estimation.",
+        "method": "Score = distinct spouses (P26) + unmarried partners (P451) recorded on Wikidata for people "
+                  "with a recorded net worth of $1M+. Confirmed = the statement cites a source; unconfirmed = "
+                  "recorded but uncited. Tiebreak: confirmed count, children (P40), net worth (P2218). "
+                  "No inference or estimation.",
         "is_seed": False,
         "ladder": ranked,
     }, indent=2, ensure_ascii=False) + "\n")

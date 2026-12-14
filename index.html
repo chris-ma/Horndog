@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Billionaire Relationship Ladder</title>
+<title>Rich List Relationship Ladder</title>
 <style>
   :root {
     --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e8eaf0; --muted: #8b93a7;
-    --gold: #e6b84d; --silver: #b9c0cc; --bronze: #c98a5a; --accent: #6ea8fe; --up: #4cc38a; --down: #e5675c;
+    --gold: #e6b84d; --silver: #b9c0cc; --bronze: #c98a5a; --accent: #6ea8fe; --up: #4cc38a; --down: #e5675c; --ok: #3fbf6f; --warn: #e8c547;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
@@ -31,8 +31,11 @@
   .r1 .rank { color: var(--gold); } .r2 .rank { color: var(--silver); } .r3 .rank { color: var(--bronze); }
   .name { font-weight: 600; }
   .name small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
-  .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--accent); }
+  .bar { display: flex; height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+  .bar .c, .dot.c { background: var(--ok); } .bar .u, .dot.u { background: var(--warn); }
+  .legend { display: flex; gap: 16px; color: var(--muted); font-size: 13px; margin: -4px 0 12px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   .num b { font-size: 18px; } .num span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; }
   .move { text-align: center; font-size: 13px; }
@@ -41,7 +44,7 @@
   .row.open .detail { display: block; }
   .detail ul { margin: 4px 0 8px; padding-left: 18px; color: var(--text); }
   .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; background: #22304a; color: #a9c5ff; }
-  .tag.p { background: #3a2540; color: #e3b3f0; }
+  .tag.c { background: #163a25; color: #7fe0a3; } .tag.u { background: #3d3412; color: #f0d870; }
   a { color: var(--accent); }
   footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; }
   @media (max-width: 720px) {
@@ -52,8 +55,8 @@
 </head>
 <body>
 <header>
-  <h1>Billionaire Relationship Ladder</h1>
-  <p class="sub">The world's richest people, ranked by publicly documented spouses and partners. Facts only, with every entry linked to its source.</p>
+  <h1>Rich List Relationship Ladder</h1>
+  <p class="sub">Millionaires and billionaires, ranked by publicly documented spouses and partners. Facts only, with every entry linked to its source.</p>
 </header>
 <main>
   <div id="banner"></div>
@@ -62,11 +65,13 @@
     <input id="q" type="search" placeholder="Search name…" aria-label="Search">
     <select id="sort" aria-label="Sort by">
       <option value="partners">Sort: documented partners</option>
+      <option value="confirmed">Sort: confirmed only</option>
       <option value="spouses">Sort: marriages</option>
       <option value="children">Sort: children</option>
       <option value="worth">Sort: net worth</option>
     </select>
   </div>
+  <div class="legend"><span><i class="dot c"></i>Confirmed: Wikidata statement cites a source</span><span><i class="dot u"></i>Unconfirmed: recorded on Wikidata, no citation</span></div>
   <section class="ladder" id="ladder" aria-live="polite"></section>
   <footer id="footer"></footer>
 </main>
@@ -86,19 +91,18 @@ function render() {
   const L = data.ladder;
   const q = document.getElementById("q").value.toLowerCase();
   const sort = document.getElementById("sort").value;
-  const key = { partners: p => p.documented_partners, spouses: p => p.spouses.length, children: p => p.children, worth: p => p.net_worth_usd || 0 }[sort];
+  const key = { partners: p => p.documented_partners, confirmed: p => p.confirmed_partners, spouses: p => p.spouses.length, children: p => p.children, worth: p => p.net_worth_usd || 0 }[sort];
   const rows = L.filter(p => p.name.toLowerCase().includes(q)).sort((a, b) => key(b) - key(a) || a.rank - b.rank);
   const max = Math.max(1, ...L.map(p => p.documented_partners));
 
   document.getElementById("banner").innerHTML = data.is_seed
-    ? `<div class="banner">Seed data, compiled by hand from Wikipedia. The daily job will replace it with Wikidata records on its first run.</div>` : "";
+    ? `<div class="banner">Seed data, compiled by hand from Wikipedia, so every entry shows as confirmed. The daily job will replace it with Wikidata records, including unconfirmed ones, on its first run.</div>` : "";
 
   const top = L[0];
-  const totalMarriages = L.reduce((s, p) => s + p.spouses.length, 0);
   document.getElementById("kpis").innerHTML = [
     ["Top of the ladder", top ? `${esc(top.name)} (${top.documented_partners})` : "—"],
     ["People tracked", L.length],
-    ["Marriages recorded", totalMarriages],
+    ["Confirmed / unconfirmed", `${L.reduce((s, p) => s + p.confirmed_partners, 0)} / ${L.reduce((s, p) => s + p.documented_partners - p.confirmed_partners, 0)}`],
     ["Last refreshed", fmtAEST(data.generated_at)],
   ].map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value" style="font-size:${String(v).length > 18 ? 15 : 22}px">${v}</div></div>`).join("");
 
@@ -111,15 +115,15 @@ function render() {
     const people = [...p.spouses.map(s => ({ ...s, t: "spouse" })), ...p.partners.map(s => ({ ...s, t: "partner" }))];
     return `<div class="row r${p.rank}" tabindex="0" onclick="this.classList.toggle('open')" onkeydown="if(event.key==='Enter')this.classList.toggle('open')">
       <div class="rank">${p.rank}</div>
-      <div class="name">${esc(p.name)}<small>${p.spouses.length} spouse${p.spouses.length === 1 ? "" : "s"} · ${p.partners.length} partner${p.partners.length === 1 ? "" : "s"}</small>
-        <div class="bar"><i style="width:${(p.documented_partners / max) * 100}%"></i></div></div>
+      <div class="name">${esc(p.name)}<small>${p.spouses.length} spouse${p.spouses.length === 1 ? "" : "s"} · ${p.partners.length} partner${p.partners.length === 1 ? "" : "s"} · ${p.confirmed_partners} confirmed, ${p.documented_partners - p.confirmed_partners} unconfirmed</small>
+        <div class="bar"><i class="c" style="width:${(p.confirmed_partners / max) * 100}%"></i><i class="u" style="width:${((p.documented_partners - p.confirmed_partners) / max) * 100}%"></i></div></div>
       <div class="num"><b>${p.documented_partners}</b><span>documented</span></div>
       <div class="num hide-sm"><b>${p.children}</b><span>children</span></div>
       <div class="num hide-sm"><b>${fmtMoney(p.net_worth_usd)}</b><span>net worth</span></div>
       <div class="move">${move}</div>
       <div class="detail">
         Documented relationships:
-        <ul>${people.map(x => `<li>${x.wikidata ? `<a href="${esc(x.wikidata)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}<span class="tag ${x.t === "partner" ? "p" : ""}">${x.t}</span></li>`).join("")}</ul>
+        <ul>${people.map(x => `<li>${x.wikidata ? `<a href="${esc(x.wikidata)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}<span class="tag">${x.t}</span><span class="tag ${x.confirmed ? "c" : "u"}">${x.confirmed ? "confirmed" : "unconfirmed"}</span>${x.source ? ` <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ""}</li>`).join("")}</ul>
         Sources: ${p.wikipedia ? `<a href="${esc(p.wikipedia)}" target="_blank" rel="noopener">Wikipedia</a>` : ""}${p.wikidata ? ` · <a href="${esc(p.wikidata)}" target="_blank" rel="noopener">Wikidata</a>` : ""}
       </div>
     </div>`;
