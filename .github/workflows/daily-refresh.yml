@@ -1,0 +1,27 @@
+name: Daily ladder refresh
+
+on:
+  schedule:
+    - cron: "17 20 * * *"   # 20:17 UTC = 06:17 AEST / 07:17 AEDT
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull documented facts from Wikidata
+        run: python scripts/update.py
+      - name: Commit if changed
+        run: |
+          git config user.name "ladder-bot"
+          git config user.email "ladder-bot@users.noreply.github.com"
+          git add data/ladder.json
+          git diff --cached --quiet || git commit -m "Daily ladder refresh $(date -u +%F)"
+          git push

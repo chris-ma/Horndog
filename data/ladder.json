@@ -1,0 +1,355 @@
+{
+  "generated_at": "2026-12-14T00:00:00+00:00",
+  "source": "Seed compiled by hand from English Wikipedia biographies; replaced by Wikidata on the first daily run",
+  "method": "Score = distinct spouses (P26) + unmarried partners (P451) recorded on Wikidata. Tiebreak: children (P40), then net worth (P2218). No inference or estimation.",
+  "is_seed": true,
+  "ladder": [
+    {
+      "id": "elon-musk",
+      "name": "Elon Musk",
+      "wikipedia": "https://en.wikipedia.org/wiki/Elon_Musk",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 14,
+      "spouses": [
+        {
+          "name": "Justine Musk",
+          "wikidata": null
+        },
+        {
+          "name": "Talulah Riley",
+          "wikidata": null
+        }
+      ],
+      "partners": [
+        {
+          "name": "Grimes",
+          "wikidata": null
+        },
+        {
+          "name": "Shivon Zilis",
+          "wikidata": null
+        },
+        {
+          "name": "Amber Heard",
+          "wikidata": null
+        }
+      ],
+      "documented_partners": 5,
+      "rank": 1,
+      "previous_rank": null
+    },
+    {
+      "id": "rupert-murdoch",
+      "name": "Rupert Murdoch",
+      "wikipedia": "https://en.wikipedia.org/wiki/Rupert_Murdoch",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 6,
+      "spouses": [
+        {
+          "name": "Patricia Booker",
+          "wikidata": null
+        },
+        {
+          "name": "Anna Murdoch Mann",
+          "wikidata": null
+        },
+        {
+          "name": "Wendi Deng",
+          "wikidata": null
+        },
+        {
+          "name": "Jerry Hall",
+          "wikidata": null
+        },
+        {
+          "name": "Elena Zhukova",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 5,
+      "rank": 2,
+      "previous_rank": null
+    },
+    {
+      "id": "larry-ellison",
+      "name": "Larry Ellison",
+      "wikipedia": "https://en.wikipedia.org/wiki/Larry_Ellison",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 2,
+      "spouses": [
+        {
+          "name": "Adda Quinn",
+          "wikidata": null
+        },
+        {
+          "name": "Nancy Wheeler Jenkins",
+          "wikidata": null
+        },
+        {
+          "name": "Barbara Boothe",
+          "wikidata": null
+        },
+        {
+          "name": "Melanie Craft",
+          "wikidata": null
+        },
+        {
+          "name": "Jolin Zhu",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 5,
+      "rank": 3,
+      "previous_rank": null
+    },
+    {
+      "id": "donald-trump",
+      "name": "Donald Trump",
+      "wikipedia": "https://en.wikipedia.org/wiki/Donald_Trump",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 5,
+      "spouses": [
+        {
+          "name": "Ivana Trump",
+          "wikidata": null
+        },
+        {
+          "name": "Marla Maples",
+          "wikidata": null
+        },
+        {
+          "name": "Melania Trump",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 3,
+      "rank": 4,
+      "previous_rank": null
+    },
+    {
+      "id": "ted-turner",
+      "name": "Ted Turner",
+      "wikipedia": "https://en.wikipedia.org/wiki/Ted_Turner",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 5,
+      "spouses": [
+        {
+          "name": "Judy Nye",
+          "wikidata": null
+        },
+        {
+          "name": "Jane Smith",
+          "wikidata": null
+        },
+        {
+          "name": "Jane Fonda",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 3,
+      "rank": 5,
+      "previous_rank": null
+    },
+    {
+      "id": "bill-gates",
+      "name": "Bill Gates",
+      "wikipedia": "https://en.wikipedia.org/wiki/Bill_Gates",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 3,
+      "spouses": [
+        {
+          "name": "Melinda French Gates",
+          "wikidata": null
+        }
+      ],
+      "partners": [
+        {
+          "name": "Ann Winblad",
+          "wikidata": null
+        },
+        {
+          "name": "Paula Hurd",
+          "wikidata": null
+        }
+      ],
+      "documented_partners": 3,
+      "rank": 6,
+      "previous_rank": null
+    },
+    {
+      "id": "jeff-bezos",
+      "name": "Jeff Bezos",
+      "wikipedia": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 4,
+      "spouses": [
+        {
+          "name": "MacKenzie Scott",
+          "wikidata": null
+        },
+        {
+          "name": "Lauren Sánchez",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 2,
+      "rank": 7,
+      "previous_rank": null
+    },
+    {
+      "id": "sergey-brin",
+      "name": "Sergey Brin",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sergey_Brin",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 3,
+      "spouses": [
+        {
+          "name": "Anne Wojcicki",
+          "wikidata": null
+        },
+        {
+          "name": "Nicole Shanahan",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 2,
+      "rank": 8,
+      "previous_rank": null
+    },
+    {
+      "id": "warren-buffett",
+      "name": "Warren Buffett",
+      "wikipedia": "https://en.wikipedia.org/wiki/Warren_Buffett",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 3,
+      "spouses": [
+        {
+          "name": "Susan Thompson Buffett",
+          "wikidata": null
+        },
+        {
+          "name": "Astrid Menks",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 2,
+      "rank": 9,
+      "previous_rank": null
+    },
+    {
+      "id": "larry-page",
+      "name": "Larry Page",
+      "wikipedia": "https://en.wikipedia.org/wiki/Larry_Page",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 2,
+      "spouses": [
+        {
+          "name": "Lucinda Southworth",
+          "wikidata": null
+        }
+      ],
+      "partners": [
+        {
+          "name": "Marissa Mayer",
+          "wikidata": null
+        }
+      ],
+      "documented_partners": 2,
+      "rank": 10,
+      "previous_rank": null
+    },
+    {
+      "id": "michael-bloomberg",
+      "name": "Michael Bloomberg",
+      "wikipedia": "https://en.wikipedia.org/wiki/Michael_Bloomberg",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 2,
+      "spouses": [
+        {
+          "name": "Susan Brown",
+          "wikidata": null
+        }
+      ],
+      "partners": [
+        {
+          "name": "Diana Taylor",
+          "wikidata": null
+        }
+      ],
+      "documented_partners": 2,
+      "rank": 11,
+      "previous_rank": null
+    },
+    {
+      "id": "richard-branson",
+      "name": "Richard Branson",
+      "wikipedia": "https://en.wikipedia.org/wiki/Richard_Branson",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 2,
+      "spouses": [
+        {
+          "name": "Kristen Tomassi",
+          "wikidata": null
+        },
+        {
+          "name": "Joan Templeman",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 2,
+      "rank": 12,
+      "previous_rank": null
+    },
+    {
+      "id": "mark-zuckerberg",
+      "name": "Mark Zuckerberg",
+      "wikipedia": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+      "wikidata": null,
+      "image": null,
+      "net_worth_usd": null,
+      "children": 3,
+      "spouses": [
+        {
+          "name": "Priscilla Chan",
+          "wikidata": null
+        }
+      ],
+      "partners": [],
+      "documented_partners": 1,
+      "rank": 13,
+      "previous_rank": null
+    }
+  ]
+}

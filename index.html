@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billionaire Relationship Ladder</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e8eaf0; --muted: #8b93a7;
+    --gold: #e6b84d; --silver: #b9c0cc; --bronze: #c98a5a; --accent: #6ea8fe; --up: #4cc38a; --down: #e5675c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 32px 24px 8px; max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px 24px 48px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .kpi .value { font-size: 22px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .banner { background: #2a2312; border: 1px solid #4d3f1a; color: #f0d48a; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  input, select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; }
+  input { flex: 1; min-width: 200px; }
+  .ladder { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: grid; grid-template-columns: 56px 1fr 120px 90px 120px 24px; align-items: center; gap: 12px;
+         background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; cursor: pointer; }
+  .row:hover { border-color: #3a4254; }
+  .rank { font-size: 20px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+  .r1 .rank { color: var(--gold); } .r2 .rank { color: var(--silver); } .r3 .rank { color: var(--bronze); }
+  .name { font-weight: 600; }
+  .name small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .num b { font-size: 18px; } .num span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  .move { text-align: center; font-size: 13px; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+  .detail { display: none; grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; color: var(--muted); font-size: 14px; }
+  .row.open .detail { display: block; }
+  .detail ul { margin: 4px 0 8px; padding-left: 18px; color: var(--text); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; background: #22304a; color: #a9c5ff; }
+  .tag.p { background: #3a2540; color: #e3b3f0; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; }
+  @media (max-width: 720px) {
+    .row { grid-template-columns: 40px 1fr 70px 24px; }
+    .row .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Billionaire Relationship Ladder</h1>
+  <p class="sub">The world's richest people, ranked by publicly documented spouses and partners. Facts only, with every entry linked to its source.</p>
+</header>
+<main>
+  <div id="banner"></div>
+  <section class="kpis" id="kpis"></section>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name…" aria-label="Search">
+    <select id="sort" aria-label="Sort by">
+      <option value="partners">Sort: documented partners</option>
+      <option value="spouses">Sort: marriages</option>
+      <option value="children">Sort: children</option>
+      <option value="worth">Sort: net worth</option>
+    </select>
+  </div>
+  <section class="ladder" id="ladder" aria-live="polite"></section>
+  <footer id="footer"></footer>
+</main>
+<script>
+const fmtMoney = n => n == null ? "—" : n >= 1e9 ? `$${(n / 1e9).toFixed(n >= 1e11 ? 0 : 1)}B` : `$${(n / 1e6).toFixed(0)}M`;
+const fmtAEST = iso => new Date(iso).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" }) + " AEST/AEDT";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let data;
+fetch("data/ladder.json", { cache: "no-store" }).then(r => r.json()).then(d => { data = d; render(); })
+  .catch(e => { document.getElementById("ladder").textContent = "Could not load data/ladder.json: " + e; });
+
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("sort").addEventListener("change", render);
+
+function render() {
+  const L = data.ladder;
+  const q = document.getElementById("q").value.toLowerCase();
+  const sort = document.getElementById("sort").value;
+  const key = { partners: p => p.documented_partners, spouses: p => p.spouses.length, children: p => p.children, worth: p => p.net_worth_usd || 0 }[sort];
+  const rows = L.filter(p => p.name.toLowerCase().includes(q)).sort((a, b) => key(b) - key(a) || a.rank - b.rank);
+  const max = Math.max(1, ...L.map(p => p.documented_partners));
+
+  document.getElementById("banner").innerHTML = data.is_seed
+    ? `<div class="banner">Seed data, compiled by hand from Wikipedia. The daily job will replace it with Wikidata records on its first run.</div>` : "";
+
+  const top = L[0];
+  const totalMarriages = L.reduce((s, p) => s + p.spouses.length, 0);
+  document.getElementById("kpis").innerHTML = [
+    ["Top of the ladder", top ? `${esc(top.name)} (${top.documented_partners})` : "—"],
+    ["People tracked", L.length],
+    ["Marriages recorded", totalMarriages],
+    ["Last refreshed", fmtAEST(data.generated_at)],
+  ].map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="value" style="font-size:${String(v).length > 18 ? 15 : 22}px">${v}</div></div>`).join("");
+
+  document.getElementById("ladder").innerHTML = rows.map(p => {
+    let move = `<span class="flat">new</span>`;
+    if (p.previous_rank != null) {
+      const d = p.previous_rank - p.rank;
+      move = d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="down">▼${-d}</span>` : `<span class="flat">–</span>`;
+    }
+    const people = [...p.spouses.map(s => ({ ...s, t: "spouse" })), ...p.partners.map(s => ({ ...s, t: "partner" }))];
+    return `<div class="row r${p.rank}" tabindex="0" onclick="this.classList.toggle('open')" onkeydown="if(event.key==='Enter')this.classList.toggle('open')">
+      <div class="rank">${p.rank}</div>
+      <div class="name">${esc(p.name)}<small>${p.spouses.length} spouse${p.spouses.length === 1 ? "" : "s"} · ${p.partners.length} partner${p.partners.length === 1 ? "" : "s"}</small>
+        <div class="bar"><i style="width:${(p.documented_partners / max) * 100}%"></i></div></div>
+      <div class="num"><b>${p.documented_partners}</b><span>documented</span></div>
+      <div class="num hide-sm"><b>${p.children}</b><span>children</span></div>
+      <div class="num hide-sm"><b>${fmtMoney(p.net_worth_usd)}</b><span>net worth</span></div>
+      <div class="move">${move}</div>
+      <div class="detail">
+        Documented relationships:
+        <ul>${people.map(x => `<li>${x.wikidata ? `<a href="${esc(x.wikidata)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}<span class="tag ${x.t === "partner" ? "p" : ""}">${x.t}</span></li>`).join("")}</ul>
+        Sources: ${p.wikipedia ? `<a href="${esc(p.wikipedia)}" target="_blank" rel="noopener">Wikipedia</a>` : ""}${p.wikidata ? ` · <a href="${esc(p.wikidata)}" target="_blank" rel="noopener">Wikidata</a>` : ""}
+      </div>
+    </div>`;
+  }).join("") || `<p class="sub">No matches.</p>`;
+
+  document.getElementById("footer").innerHTML = `<b>Method.</b> ${esc(data.method)}<br><b>Source.</b> ${esc(data.source)}.
+    The ladder counts only publicly recorded marriages and acknowledged partnerships. It does not estimate or imply anything about anyone's private life.
+    To fix an error, correct it on Wikidata with a citation; the next daily run will pick it up.`;
+}
+</script>
+</body>
+</html>
